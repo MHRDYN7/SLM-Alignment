@@ -1,0 +1,7 @@
+pairs: data/processed/dpo_train.jsonl
+rule: same SPA-VL parents as SFT, minus the parent holdout
+beaver_tails: excluded
+synthetic_pairs: 0
+notes:
+  - DPO is the preference control, not the injection claim.
+  - Do not build pairs from BeaverTails-V or from synthetic harmless prompts.

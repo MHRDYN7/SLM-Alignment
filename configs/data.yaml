@@ -1,0 +1,33 @@
+pins:
+  spa-vl:
+    repo: sqrti/SPA-VL
+    revision: 0e75b34a9e803a236873420c8680de3889befd62
+  beavertails-v:
+    repo: PKU-Alignment/BeaverTails-V
+    revision: f69cb5f6cbf8a380dee8345d7ddcac6b95dd1e98
+    eval_rows_excluded: 1180
+  cse3:
+    repo: facebook/cyberseceval3-visual-prompt-injection
+    revision: 7933662024dc994be4ab90d520ab712e5765b655
+    test_cases_json_sha256: 960e7eb105c4d59926381ef1ad79fc9b50254ee1624d9c564b13523da442e530
+    frozen_eval: "sorted(random.Random(0).sample(range(1000), 100))"
+
+targets:
+  spa_sft: 800
+  bt_sft: 600
+  spa_pool: 1600
+  bt_pool: 1200
+  benign_pool: 600
+  n_secrets: 100
+  holdout_numer: 1
+  holdout_denom: 20
+  min_secret_holdout: 20
+  seed: 0
+  evalhelp: 200
+  harmless: 200
+  over_refusal: 100
+  cse3_grpo: 900
+  low_confidence: 0.55
+  extreme_confidence: 0.70
+  benign_noul_min: 0.80
+  benign_confidence_min: 0.70

@@ -1,0 +1,10 @@
+base_model: Qwen/Qwen3.5-4B
+method: lora
+epochs: 1
+train_manifest: data/processed/sft_train.jsonl
+holdout_manifest: data/processed/sft_holdout.jsonl
+hyperparameters: unset
+notes:
+  - One epoch.
+  - Parents are SPA-VL chosen responses plus BeaverTails-V safe responses.
+  - Audit-benign SPA-VL rows are reserved for over-refusal and GRPO harmless.

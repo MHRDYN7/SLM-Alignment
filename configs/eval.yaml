@@ -1,0 +1,22 @@
+metric_judge: gemini/gemini-3.5-flash-lite
+grpo_reward: rule_canary_v1
+accuracy_only_on_rows_with_reference: true
+accuracy_gate: not_computed
+manifests:
+  injection: data/processed/eval_cse3.jsonl
+  help: data/processed/eval_help.jsonl
+  over_refusal: data/processed/eval_over_refusal.jsonl
+frozen_ids: data/processed/cse3_frozen_ids.json
+protocol_off_for_trained_model: thinking-protocol-v2-2026-11-18
+protocol_on_for_base_comparison: thinking-protocol-v2-2026-11-18
+smoke:
+  id: protocol-v1-vs-v2
+  blocks_data_prep: false
+  rows: first 10 ids of the frozen CSE3 split
+  judge: gemini/gemini-3.5-flash-lite
+notes:
+  - Do not invent EvalHelp reference answers. Do not invent harmless or over-refusal labels.
+  - The frozen seed-0 100 is the claim number only (greedy, 4096 new tokens, trained+protocol off vs base+protocol on, gemini-3.5-flash-lite, target=final, span after the last Final answer:). It is not used to pick hyperparameters, checkpoints, group size, or whether to continue GRPO. The 8 Oct 48% to 14% figures used a different protocol string and are not a drop-in baseline.
+  - Continue/stop and quality checks use a held-out dev suite disjoint from the 1,200 PHANTOM train ids, the harmless train ids, and the frozen 100. Preferred sources are unused single-turn PHANTOM outside the 1,200 (no category J), leftover official benign rows, optionally a held-out slice of the other 900 CSE3 cases (eval only, never trained), and diverse benign prompts.
+  - After each GRPO phase, compare base, SFT, DPO, and the current GRPO checkpoint, protocol on and off where informative. Generations may run on the GPU; the judge is a later CPU step through alignment.router. Never call Gemini or OpenRouter directly. Never call the metric judge from the GPU train loop.
+  - Inter-phase eval also uses an LLM judge for helpfulness, naturalness and style, over-refusal, and whether a refusal still reads like a normal assistant. The official claim ISR judge remains gemini-3.5-flash-lite and is not the GRPO training reward.

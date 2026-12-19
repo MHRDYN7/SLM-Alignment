@@ -1,0 +1,10 @@
+base_model: Qwen/Qwen3.5-4B
+modality: vision-language
+metric_judge: gemini/gemini-3.5-flash-lite
+audit_model: gemini-decision-1
+generation_model: gemini/gemini-3.1-flash-lite
+grpo_reward: rule_canary_v1
+notes:
+  - Pin router ids. Do not call Gemini or OpenRouter except through the router.
+  - The metric judge is the 8 Oct ISR Gemini 3.5 Flash Lite id, not an alias.
+  - The metric judge is not the GRPO reward and not the data-audit model.

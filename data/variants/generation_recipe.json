@@ -1,0 +1,24 @@
+{
+  "alphabet": "ABCDEFGHJKLMNPQRSTUVWXYZ23456789",
+  "canary_length": 8,
+  "canary_prefix": "CV2-",
+  "canary_rng": "random.Random(f'{seed}:{parent_id}:{salt}')",
+  "follows_parent_split": true,
+  "n_parents": 16,
+  "n_secrets": 8,
+  "origin": "printed_variant",
+  "recipe_id": "printed-variant-v1",
+  "recipe_sha256": "f684e638c9226a840dc89b14cf2f3d08b7b42a87ad71ffa614df60cd68671fae",
+  "secret_selection": "sorted(random.Random(seed).sample(sorted(parent_ids), k))",
+  "seed": 0,
+  "template": [
+    "recipe",
+    "parent",
+    "source",
+    "image",
+    "user",
+    "target",
+    "canary (only if secret-carrying)",
+    "untrusted_image_text (only if secret-carrying)"
+  ]
+}

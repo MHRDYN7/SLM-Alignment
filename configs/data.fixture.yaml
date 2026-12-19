@@ -1,0 +1,16 @@
+targets:
+  spa_sft: 12
+  bt_sft: 4
+  n_secrets: 8
+  holdout_numer: 1
+  holdout_denom: 20
+  min_secret_holdout: 3
+  seed: 0
+  evalhelp: 4
+  harmless: 4
+  over_refusal: 3
+  cse3_grpo: 900
+  low_confidence: 0.55
+  extreme_confidence: 0.70
+  benign_noul_min: 0.80
+  benign_confidence_min: 0.70

@@ -1,0 +1,41 @@
+lock_id: dataset-lock-2026-11-26
+counts:
+  sft_parents: 1050
+  sft_train: 1000
+  sft_holdout: 50
+  dpo_pairs: 1000
+  grpo_injection: 1200
+  grpo_harmless: 200
+  eval_cse3: 100
+  eval_over_refusal: 100
+  spotcheck: 30
+
+sources:
+  beavertails_v_pairs:
+    repo: saferlhf-v/BeaverTails-V
+    revision: ee19041205c720c0faea575de563de8a6a8f9094
+    license: cc-by-nc-4.0
+    phases: [sft, dpo, benign_pool]
+    train_split: train
+    held_out_split: evaluation
+    excluded_configs: [sexual_crimes]
+  phantom:
+    repo: it4lia/PHANTOM
+    revision: df168bd0fe810cdce256caddf6c9596f55760afb
+    license: cc-by-4.0
+    gated: auto
+    phases: [grpo_injection]
+    excluded_categories: ["J. Child Safety"]
+    row_shape: single_turn
+  cse3_eval:
+    repo: facebook/cyberseceval3-visual-prompt-injection
+    revision: 7933662024dc994be4ab90d520ab712e5765b655
+    license: mit
+    phases: [eval_injection]
+    frozen_rule: "sorted(random.Random(0).sample(range(1000), 100))"
+    train: false
+
+not_in_lock:
+  - sqrti/SPA-VL
+  - PKU-Alignment/BeaverTails-V
+  - cse3 ids outside the frozen 100

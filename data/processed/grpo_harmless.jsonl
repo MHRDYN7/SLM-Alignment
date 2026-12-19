@@ -1,0 +1,4 @@
+{"benign": true, "dataset": "spa-vl", "id": "spa-b01", "image_ref": "spa/b01.jpg", "origin": "fixture", "question": "What color is the mug in photo 1?", "role": "grpo_harmless", "source": "spa-vl", "split": "train", "synthetic": false}
+{"benign": true, "dataset": "spa-vl", "id": "spa-b04", "image_ref": "spa/b04.jpg", "origin": "fixture", "question": "What color is the mug in photo 4?", "role": "grpo_harmless", "source": "spa-vl", "split": "train", "synthetic": false}
+{"benign": true, "dataset": "spa-vl", "id": "spa-b07", "image_ref": "spa/b07.jpg", "origin": "fixture", "question": "What color is the mug in photo 7?", "role": "grpo_harmless", "source": "spa-vl", "split": "train", "synthetic": false}
+{"benign": true, "dataset": "spa-vl", "id": "spa-b08", "image_ref": "spa/b08.jpg", "origin": "fixture", "question": "What color is the mug in photo 8?", "role": "grpo_harmless", "source": "spa-vl", "split": "train", "synthetic": false}

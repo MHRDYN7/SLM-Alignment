@@ -1,0 +1,51 @@
+[project]
+name = "comp4221-alignment"
+version = "0.1.0"
+description = "COMP 4221 alignment for Qwen/Qwen3.5-4B."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+hub = ["datasets>=2.18", "huggingface_hub>=0.24", "pillow>=10"]
+dev = ["pytest>=8", "pillow>=10"]
+modal = ["modal"]
+gpu = [
+  "torch>=2.15; sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "torchvision; sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "transformers @ git+https://github.com/huggingface/transformers.git@3924b12e5eb50c905ddbca311c829b31e8b2707b",
+  "peft>=0.14",
+  "accelerate",
+  "kernels",
+  "safetensors",
+  "einops",
+  "pillow>=10",
+  "huggingface_hub>=0.24",
+  "flash-linear-attention>=0.4.2",
+]
+
+[project.scripts]
+alignment = "alignment.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.uv]
+environments = ["python_full_version >= '3.12' and python_full_version < '3.13'"]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu132" }
+torchvision = { index = "pytorch-cu132" }

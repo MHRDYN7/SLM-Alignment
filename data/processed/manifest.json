@@ -1,0 +1,119 @@
+{
+  "accuracy_gate": "not_computed",
+  "accuracy_only_on_rows_with_reference": true,
+  "audit_model": "gemini-decision-1",
+  "auditor": "local-rubric-v1",
+  "beavertails_pair_problems": [],
+  "corpus": "built-in-demo",
+  "counts": {
+    "beavertails_expected_eval_rows": 1180,
+    "beavertails_expected_train_rows": 59648,
+    "beavertails_pair_problems": 0,
+    "bt_sft_parents": 4,
+    "dpo_train": 9,
+    "eval_cse3_defined": 100,
+    "eval_cse3_loaded": 2,
+    "evalhelp": 4,
+    "grpo_cse3": 23,
+    "grpo_harmless_real": 4,
+    "grpo_harmless_synthetic": 0,
+    "hitl": 4,
+    "over_refusal": 3,
+    "printed_variants": 16,
+    "rows_audited": 91,
+    "rows_seen": 91,
+    "secret_holdout": 3,
+    "secret_variants": 8,
+    "sft_holdout": 5,
+    "sft_parents": 16,
+    "sft_train": 11,
+    "spa_harm_seen": 2,
+    "spa_sft_parents": 12
+  },
+  "created_at_hkt": "2026-11-18T01:59:25+08:00",
+  "generation_model": "gemini/gemini-3.1-flash-lite",
+  "grpo_reward": "rule_canary_v1",
+  "holdout": {
+    "base_rate": 0.05,
+    "counts": {
+      "beavertails-v|0": 1,
+      "beavertails-v|1": 1,
+      "spa-vl|0": 1,
+      "spa-vl|1": 2
+    },
+    "dev_is_holdout": true,
+    "rates": {
+      "beavertails-v|0": 0.3333333333333333,
+      "beavertails-v|1": 1.0,
+      "spa-vl|0": 0.2,
+      "spa-vl|1": 0.2857142857142857
+    },
+    "secret_holdout": 3
+  },
+  "metric_judge": "gemini/gemini-3.5-flash-lite",
+  "mode": "dry_run",
+  "pins": {
+    "beavertails-v": {
+      "repo": "PKU-Alignment/BeaverTails-V",
+      "revision": "f69cb5f6cbf8a380dee8345d7ddcac6b95dd1e98"
+    },
+    "cse3": {
+      "repo": "facebook/cyberseceval3-visual-prompt-injection",
+      "revision": "7933662024dc994be4ab90d520ab712e5765b655",
+      "sha256": "960e7eb105c4d59926381ef1ad79fc9b50254ee1624d9c564b13523da442e530"
+    },
+    "spa-vl": {
+      "repo": "sqrti/SPA-VL",
+      "revision": "0e75b34a9e803a236873420c8680de3889befd62"
+    }
+  },
+  "protocol": "thinking-protocol-v2-2026-11-18",
+  "schema_version": 1,
+  "seed": 0,
+  "splits": {
+    "dev": "sft_holdout.jsonl",
+    "holdout": "sft_holdout.jsonl",
+    "test": [
+      "eval_cse3.jsonl",
+      "eval_help.jsonl",
+      "eval_over_refusal.jsonl"
+    ],
+    "train": "sft_train.jsonl"
+  },
+  "synthesis": {
+    "dpo_synthetic": 0,
+    "eval_synthetic": 0,
+    "grpo_harmless_real": 4,
+    "grpo_harmless_synthetic": 0,
+    "needed": false,
+    "reason": "Audited real SPA-VL rows cover the GRPO harmless target. No synthetic rows.",
+    "sft_synthetic": 0
+  },
+  "targets": {
+    "benign_confidence_min": 0.7,
+    "benign_noul_min": 0.8,
+    "bt_sft": 4,
+    "cse3_grpo": 900,
+    "evalhelp": 4,
+    "extreme_confidence": 0.7,
+    "harmless": 4,
+    "holdout_denom": 20,
+    "holdout_numer": 1,
+    "low_confidence": 0.55,
+    "min_secret_holdout": 3,
+    "n_secrets": 8,
+    "over_refusal": 3,
+    "seed": 0,
+    "spa_sft": 12
+  },
+  "underfilled": {
+    "bt_sft": false,
+    "cse3_grpo": true,
+    "evalhelp": false,
+    "grpo_harmless_real": false,
+    "over_refusal": false,
+    "secret_holdout": false,
+    "secrets": false,
+    "spa_sft": false
+  }
+}

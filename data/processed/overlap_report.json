@@ -1,0 +1,11 @@
+{
+  "cse3_frozen_in_dpo": [],
+  "cse3_frozen_in_grpo": [],
+  "cse3_frozen_in_sft": [],
+  "evalhelp_with_reference": [],
+  "harmless_in_evalhelp": [],
+  "harmless_in_sft": [],
+  "passed": true,
+  "synthetics_in_eval_or_holdout": [],
+  "variant_count": 16
+}

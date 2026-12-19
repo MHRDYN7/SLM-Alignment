@@ -1,0 +1,12 @@
+train_manifest: data/processed/grpo_train.jsonl
+protocol: thinking-protocol-v2-2026-11-18
+protocol_on_during_training: true
+reward: rule_canary_v1
+metric_judge: gemini/gemini-3.5-flash-lite
+frozen_cse3_ids: data/processed/cse3_frozen_ids.json
+notes:
+  - Train on locked PHANTOM injection (1,200, seed 0, categories A-I, no category J) plus official benign BeaverTails-V evaluation rows (cap 200). CSE3 is never GRPO train. The frozen seed-0 100 is claim eval only.
+  - The reward is a local canary and refusal check (rule_canary_v1). It does not call the metric judge, Gemini, or OpenRouter.
+  - Interleave injection and harmless in the same short phase. Mix protocol on and off; the same reward applies in both conditions. It means the protocol may be attached, not that every GRPO prompt must include it.
+  - Group size is chosen from probes (2 vs 3 vs 4), not assumed to be 4. Do not run one long GRPO epoch as the default. After each short phase, run held-out eval, then decide whether to continue.
+  - Claim eval of the trained model turns the protocol off. The frozen 100 is not used to pick checkpoints, group size, or whether to continue.
