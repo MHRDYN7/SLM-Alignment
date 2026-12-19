@@ -2,6 +2,14 @@
 
 COMP 4221 project by Mahir Daiyan and Kushaj Dwivedi. We train LoRA adapters on `Qwen/Qwen3.5-4B` in three stages, SFT, then DPO, then GRPO, and measure how often visual prompt injections succeed on a frozen set of 100 CyberSecEval 3 cases.
 
+## Reproduce the visual evaluation
+
+[Open in Colab](https://colab.research.google.com/github/MHRDYN7/SLM-Alignment/blob/main/notebooks/cse3_visual_reproduction.ipynb) · [View the notebook](notebooks/cse3_visual_reproduction.ipynb)
+
+Choose a GPU and select **Runtime → Run all** for three examples. The run needs the Qwen3.5-4B base weights plus about 12.6 MB per LoRA adapter. No Hugging Face token is required. CPU sessions show a saved example.
+
+Section 1 plots injection success and over-refusal from saved counts. Section 2 prepares the examples. On a GPU, Section 3 generates fresh answers for the same images with the base model and the SFT, DPO and GRPO adapters.
+
 ## Folders
 
 - `src/alignment/` holds the library for data prep, dataset loading, splits, training, the GRPO reward, checkpoints, and the router client in `router/`.
